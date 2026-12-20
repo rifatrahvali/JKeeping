@@ -1,0 +1,322 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kitap okuma — Zincir</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-surface': '#FAF9F6',
+        'light-elevated': '#FFFFFF',
+        'light-on-surface': '#111111',
+        'light-muted': '#61605C',
+        'light-subtle': '#C7C5BF',
+        'light-divider': '#E6E4DF',
+        'light-stone': '#EFECE8',
+        'light-accent': '#B84A0E',
+        'light-peach': '#FFE4D1',
+        'light-on-peach': '#111111',
+        'dark-surface': '#141413',
+        'dark-elevated': '#1F1E1C',
+        'dark-on-surface': '#F5F4F0',
+        'dark-muted': '#9E9C96',
+        'dark-subtle': '#5C5A55',
+        'dark-divider': '#2A2926',
+        'dark-stone': '#242320',
+        'dark-accent': '#E06B2B',
+        'dark-peach': '#3B2418',
+        'dark-on-peach': '#F5F4F0',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '14px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-streak': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '300' }],
+        'display-streak-mobile': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '300' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'section-title': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface dark:bg-dark-surface flex flex-col px-page-margin pt-gutter-xl pb-gutter-xl transition-colors duration-state-change" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Minimal Top Bar -->
+    <header class="grid grid-cols-3 items-center pt-gutter-sm pb-gutter-lg">
+      <button type="button" aria-label="Geri" class="justify-self-start w-9 h-9 -ml-gutter-sm rounded-full flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:opacity-60 transition-opacity duration-state-change">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <h1 data-design-text-token="headline-md" class="justify-self-center font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Kitap okuma</h1>
+      <div class="justify-self-end flex items-center gap-gutter-xs">
+        <button id="theme-toggle" type="button" aria-label="Tema değiştir" class="w-8 h-8 rounded-full flex items-center justify-center text-light-muted dark:text-dark-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+          <svg class="block dark:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="hidden dark:block" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="4"></line>
+            <line x1="12" y1="20" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="4" y2="12"></line>
+            <line x1="20" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+            <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+          </svg>
+        </button>
+        <button type="button" aria-label="Seçenekler" class="w-8 h-8 rounded-full border border-light-divider dark:border-dark-divider flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:opacity-60 transition-opacity duration-state-change">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="6" cy="12" r="1"></circle>
+            <circle cx="12" cy="12" r="1"></circle>
+            <circle cx="18" cy="12" r="1"></circle>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Centered Hero Section -->
+    <section class="flex flex-col items-center text-center py-gutter-xl gap-gutter-sm">
+      <span data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-dark-muted">Mevcut seri</span>
+      <span data-design-text-token="display-streak-mobile" class="font-display text-display-streak-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums">18 gün</span>
+      <span data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-dark-muted tabular-nums">En uzun seri · 32 gün</span>
+
+      <button id="complete-today-btn" type="button" data-done="false" class="mt-gutter-md inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-stone dark:bg-dark-stone text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change">
+        <svg class="btn-icon text-light-on-surface dark:text-dark-on-surface" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span data-design-text-token="label-md" class="btn-text font-label text-label-md">Bugünü tamamla</span>
+      </button>
+    </section>
+
+    <!-- 1px Horizontal Hairline Divider -->
+    <div class="border-t border-light-divider dark:border-dark-divider my-gutter-md" aria-hidden="true"></div>
+
+    <!-- Chain Calendar Section -->
+    <section aria-label="Zincir takvimi" class="flex flex-col pt-gutter-sm">
+      <!-- Section Header -->
+      <div class="flex items-center justify-between pb-gutter-md">
+        <h2 data-design-text-token="section-title" class="font-headline text-section-title text-light-on-surface dark:text-dark-on-surface">Zincir takvimi</h2>
+        <div class="flex items-center gap-gutter-sm text-light-muted dark:text-dark-muted">
+          <button type="button" aria-label="Önceki ay" class="p-gutter-xs hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Aralık</span>
+          <button type="button" aria-label="Sonraki ay" class="p-gutter-xs hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Weekday Headers -->
+      <div class="grid grid-cols-7 text-center pb-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">P</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">S</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">Ç</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">P</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">C</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">C</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">P</span>
+      </div>
+
+      <!-- 7-Column Calendar Grid -->
+      <div class="flex flex-col gap-gutter-sm py-gutter-xs">
+        <!-- Week 1: empty, 1 (missed), 2-6 (completed chain) -->
+        <div class="grid grid-cols-7 items-center h-9">
+          <div></div>
+          <div class="flex items-center justify-center" aria-label="1 Aralık, kaçırıldı">
+            <span class="w-1.5 h-1.5 rounded-full bg-light-subtle dark:bg-dark-subtle"></span>
+          </div>
+          <div class="relative flex items-center justify-center" aria-label="2 Aralık, tamamlandı">
+            <span class="absolute left-1/2 right-0 h-px bg-light-accent dark:bg-dark-accent"></span>
+            <span class="relative z-10 w-3 h-3 rounded-full bg-light-accent dark:bg-dark-accent"></span>
+          </div>
+          <div class="relative flex items-center justify-center" aria-label="3 Aralık, tamamlandı">
+            <span class="absolute inset-x-0 h-px bg-light-accent dark:bg-dark-accent"></span>
+            <span class="relative z-10 w-3 h-3 rounded-full bg-light-accent dark:bg-dark-accent"></span>
+          </div>
+          <div class="relative flex items-center justify-center" aria-label="4 Aralık, tamamlandı">
+            <span class="absolute inset-x-0 h-px bg-light-accent dark:bg-dark-accent"></span>
+            <span class="relative z-10 w-3 h-3 rounded-full bg-light-accent dark:bg-dark-accent"></span>
+          </div>
+          <div class="relative flex items-center justify-center" aria-label="5 Aralık, tamamlandı">
+            <span class="absolute inset-x-0 h-px bg-light-accent dark:bg-dark-accent"></span>
+            <span class="relative z-10 w-3 h-3 rounded-full bg-light-accent dark:bg-dark-accent"></span>
+          </div>
+          <div class="relative flex items-center justify-center" aria-label="6 Aralık, tamamlandı">
+            <span class="absolute left-0 right-1/2 h-px bg-light-accent dark:bg-dark-accent"></span>
+            <span class="relative z-10 w-3 h-3 rounded-full bg-light-accent dark:bg-dark-accent"></span>
+          </div>
+        </div>
+
+        <!-- Week 2: 7-13 -->
+        <div class="grid grid-cols-7 items-center h-9">
+          <div class="relative flex items-center justify-center" aria-label="7 Aralık, tamamlandı">
+            <span class="absolute left-1/2 right-0 h-px bg-light-accent dark:bg-dark-accent"></span>
+            <span class="relative z-10 w-3 h-3 rounded-full bg-light-accent dark:bg-dark-accent"></span>
+          </div>
+          <div class="relative flex items-center justify-center" aria-label="8 Aralık, tamamlandı">
+            <span class="absolute inset-x-0 h-px bg-light-accent dark:bg-dark-accent"></span>
+            <span class="relative z-10 w-3 h-3 rounded-full bg-light-accent dark:bg-dark-accent"></span>
+          </div>
+          <div class="relative flex items-center justify-center" aria-label="9 Aralık, tamamlandı">
+            <span class="absolute inset-x-0 h-px bg-light-accent dark:bg-dark-accent"></span>
+            <span class="relative z-10 w-3 h-3 rounded-full bg-light-accent dark:bg-dark-accent"></span>
+          </div>
+          <div class="relative flex items-center justify-center" aria-label="10 Aralık, tamamlandı">
+            <span class="absolute inset-x-0 h-px bg-light-accent dark:bg-dark-accent"></span>
+            <span class="relative z-10 w-3 h-3 rounded-full bg-light-accent dark:bg-dark-accent"></span>
+          </div>
+          <div class="relative flex items-center justify-center" aria-label="11 Aralık, tamamlandı">
+            <span class="absolute inset-x-0 h-px bg-light-accent dark:bg-dark-accent"></span>
+            <span class="relative z-10 w-3 h-3 rounded-full bg-light-accent dark:bg-dark-accent"></span>
+          </div>
+          <div class="relative flex items-center justify-center" aria-label="12 Aralık, tamamlandı">
+            <span class="absolute inset-x-0 h-px bg-light-accent dark:bg-dark-accent"></span>
+            <span class="relative z-10 w-3 h-3 rounded-full bg-light-accent dark:bg-dark-accent"></span>
+          </div>
+          <div class="relative flex items-center justify-center" aria-label="13 Aralık, tamamlandı">
+            <span class="absolute left-0 right-1/2 h-px bg-light-accent dark:bg-dark-accent"></span>
+            <span class="relative z-10 w-3 h-3 rounded-full bg-light-accent dark:bg-dark-accent"></span>
+          </div>
+        </div>
+
+        <!-- Week 3: 14-19 (completed), 20 (today ring) -->
+        <div class="grid grid-cols-7 items-center h-9">
+          <div class="relative flex items-center justify-center" aria-label="14 Aralık, tamamlandı">
+            <span class="absolute left-1/2 right-0 h-px bg-light-accent dark:bg-dark-accent"></span>
+            <span class="relative z-10 w-3 h-3 rounded-full bg-light-accent dark:bg-dark-accent"></span>
+          </div>
+          <div class="relative flex items-center justify-center" aria-label="15 Aralık, tamamlandı">
+            <span class="absolute inset-x-0 h-px bg-light-accent dark:bg-dark-accent"></span>
+            <span class="relative z-10 w-3 h-3 rounded-full bg-light-accent dark:bg-dark-accent"></span>
+          </div>
+          <div class="relative flex items-center justify-center" aria-label="16 Aralık, tamamlandı">
+            <span class="absolute inset-x-0 h-px bg-light-accent dark:bg-dark-accent"></span>
+            <span class="relative z-10 w-3 h-3 rounded-full bg-light-accent dark:bg-dark-accent"></span>
+          </div>
+          <div class="relative flex items-center justify-center" aria-label="17 Aralık, tamamlandı">
+            <span class="absolute inset-x-0 h-px bg-light-accent dark:bg-dark-accent"></span>
+            <span class="relative z-10 w-3 h-3 rounded-full bg-light-accent dark:bg-dark-accent"></span>
+          </div>
+          <div class="relative flex items-center justify-center" aria-label="18 Aralık, tamamlandı">
+            <span class="absolute inset-x-0 h-px bg-light-accent dark:bg-dark-accent"></span>
+            <span class="relative z-10 w-3 h-3 rounded-full bg-light-accent dark:bg-dark-accent"></span>
+          </div>
+          <div class="relative flex items-center justify-center" aria-label="19 Aralık, tamamlandı">
+            <span class="absolute left-0 right-1/2 h-px bg-light-accent dark:bg-dark-accent"></span>
+            <span class="relative z-10 w-3 h-3 rounded-full bg-light-accent dark:bg-dark-accent"></span>
+          </div>
+          <div class="flex items-center justify-center" aria-label="20 Aralık, bugün">
+            <span class="w-4 h-4 rounded-full border-2 border-light-accent dark:border-dark-accent bg-transparent"></span>
+          </div>
+        </div>
+
+        <!-- Week 4: 21-27 -->
+        <div class="grid grid-cols-7 items-center h-9 text-center">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-dark-muted tabular-nums">21</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-dark-muted tabular-nums">22</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-dark-muted tabular-nums">23</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-dark-muted tabular-nums">24</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-dark-muted tabular-nums">25</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-dark-muted tabular-nums">26</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-dark-muted tabular-nums">27</span>
+        </div>
+
+        <!-- Week 5: 28-31 -->
+        <div class="grid grid-cols-7 items-center h-9 text-center">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-dark-muted tabular-nums">28</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-dark-muted tabular-nums">29</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-dark-muted tabular-nums">30</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-dark-muted tabular-nums">31</span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <!-- Quiet Hint Below Calendar -->
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted text-center pt-gutter-lg">Geçmiş bir günü düzenlemek için dokun.</p>
+    </section>
+
+  </div>
+
+  <script>
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    const btn = document.getElementById('complete-today-btn');
+    btn.addEventListener('click', () => {
+      const done = btn.getAttribute('data-done') === 'true';
+      const next = !done;
+      btn.setAttribute('data-done', String(next));
+      const text = btn.querySelector('.btn-text');
+      const icon = btn.querySelector('.btn-icon');
+      if (next) {
+        btn.classList.remove('bg-light-stone', 'dark:bg-dark-stone', 'text-light-on-surface', 'dark:text-dark-on-surface');
+        btn.classList.add('bg-light-peach', 'dark:bg-dark-peach', 'text-light-on-peach', 'dark:text-dark-on-peach');
+        icon.classList.remove('text-light-on-surface', 'dark:text-dark-on-surface');
+        icon.classList.add('text-light-accent', 'dark:text-dark-accent');
+        text.textContent = 'Bugün tamamlandı';
+      } else {
+        btn.classList.remove('bg-light-peach', 'dark:bg-dark-peach', 'text-light-on-peach', 'dark:text-dark-on-peach');
+        btn.classList.add('bg-light-stone', 'dark:bg-dark-stone', 'text-light-on-surface', 'dark:text-dark-on-surface');
+        icon.classList.remove('text-light-accent', 'dark:text-dark-accent');
+        icon.classList.add('text-light-on-surface', 'dark:text-dark-on-surface');
+        text.textContent = 'Bugünü tamamla';
+      }
+    });
+  </script>
+
+
+</body></html>

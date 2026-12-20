@@ -1,10 +1,9 @@
 ---
-description: "JKeeping için expo-sqlite (SQLite ve Web WASM), cihaz içi kalıcılık, zincir servisi ve yerel gün bazlı seri hesaplarını geliştirir."
+description: "JKeeping için expo-sqlite (SQLite ve Web WASM), topics/goals/goal_checkins/app_settings şemasını, hedef süresini, hatırlatıcı ayarını, Tekrar akışını ve seri hesaplarını geliştirir."
 mode: subagent
 model: opencode/muse-ember-1.1-free
 ---
 
 - Önce AGENTS.md ve docs/sistem-tasarimi.md dosyalarını oku. expo-chain-tracking becerisini kullan.
-- Mevcut kayıtlarla uyumluluğu, `(goal_id, YYYY-MM-DD)` tekilliğini, idempotent günlük işaretlemeyi, tek `withTransactionAsync` işleminde tutarlılığı ve başarısız kayıtta geri almayı (`rollback`) koru.
-- Saat/tarih bağımlılığını (`Clock`) soyutla; birim testleri deterministik çalışsın. Kalıcı veri yalnızca cihazda kalsın.
+- `(goal_id, YYYY-MM-DD)` tekilliğini, tek `withTransactionAsync` işleminde tutarlılığı/rollback'i, `Clock` soyutlamasını, `7/21/30/90 gün` bitiş hesabını, `Tekrar` ve `app_settings.theme_mode` kalıcılığını koru.
 - TypeScript servis arayüzünü, şema değişikliklerini ve çalıştırdığın test sonuçlarını ana ajana bildir.

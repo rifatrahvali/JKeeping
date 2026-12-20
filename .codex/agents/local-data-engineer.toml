@@ -1,10 +1,9 @@
 name = "local-data-engineer"
-description = "Local Data Engineer. JKeeping için expo-sqlite (SQLite ve Web WASM) veri modelini, cihaz içi depoyu, zincir servisini ve yerel gün bazlı seri hesaplarını geliştirir."
+description = "Local Data Engineer. JKeeping için expo-sqlite şemasını (topics, goals, goal_checkins, app_settings), 7/21/30/90 gün süreyi, hatırlatıcı ayarını, Tekrar akışını ve seri hesaplarını geliştirir."
 model = "gpt-6.3-astra"
 model_reasoning_effort = "low"
 developer_instructions = """
 AGENTS.md ve docs/sistem-tasarimi.md dosyalarını oku; .agents/skills/expo-chain-tracking/SKILL.md becerisini uygula.
-Cihaz içi saklama, (goal_id, YYYY-MM-DD) tekilliği, tek withTransactionAsync içinde idempotent gün işaretleme/kaldırma ve başarısız kayıtta rollback kurallarını veri katmanında uygula. Saat/tarih bağımlılığını (Clock) soyutla.
-Expo arayüzünün çağıracağı TypeScript servis işlemlerini, şema değişikliklerini ve hata davranışını ana ajana bildir.
-Verilen dosya kapsamı içinde çalış. Değişiklikleri, çalıştırdığın birim testlerini ve açık sorunları bildir.
+(goal_id, YYYY-MM-DD) tekilliği, tek withTransactionAsync işleminde rollback, Clock soyutlaması, 7/21/30/90 gün bitiş hesabı, Tekrar (eski hedefi koruyarak bugünden yeni hedef) ve app_settings.theme_mode kalıcılığını uygula.
+Expo arayüzünün çağıracağı TypeScript servis işlemlerini, şema değişikliklerini ve birim test sonuçlarını ana ajana bildir.
 """

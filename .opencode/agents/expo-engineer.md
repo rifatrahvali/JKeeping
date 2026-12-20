@@ -1,10 +1,10 @@
 ---
-description: "JKeeping uygulamasında Expo (React Native + TypeScript + Expo Router) ekranlarını, duyarlı (mobil/tablet/web) yerleşimi, zincir takvimini, erişilebilirliği ve servis entegrasyonunu geliştirir."
+description: "JKeeping uygulamasında Stitch tasarım sistemine birebir uyan Expo ekranlarını, 6 ekranı, açık/koyu temayı, zincir takvimini ve erişilebilirliği geliştirir."
 mode: subagent
 model: opencode/muse-ember-1.1-free
 ---
 
-- Önce AGENTS.md ve docs/ekran-akislari.md dosyalarını oku. Günlük tamamlama, zincir takvimi veya seri hesabına dokunan ekranlarda expo-chain-tracking becerisine başvur.
-- JKGoingX kardeş tasarım dilini, dar (< 720px) ve geniş (>= 720px) ekran düzenlerini, klavye gezinmesini ve erişilebilirlik etiketlerini koru.
-- Ana ajanın verdiği dosya kapsamına uy. Zincir servisi ve kalıcılık arayüzünü veri katmanıyla ana ajan üzerinden netleştir.
-- Değişen dosyaları ve gerçekten çalıştırdığın `npx tsc --noEmit` / `npm test` sonuçlarını bildir.
+- Önce AGENTS.md, docs/ekran-akislari.md ve `design/stitch/stitch_jkeeping/zincir_design_system.md` dosyalarını oku; `docs/images/*.png` görsellerini referans al.
+- Günlük tamamlama, 7 günlük mini noktalar, zincir takvimi veya seri hesabında expo-chain-tracking becerisine başvur.
+- Stitch token'larını (`Inter`, açık `#FAF9F6`/`#B84A0E`/`#FFE4D1`, koyu `#141413`/`#E06B2B`/`#3B2418`), yüzen `[Aktif | Biten]` dock + şeftali `+`, tema anahtarı ve ince SVG ikonları (`strokeWidth=1.5`) koru.
+- Dar (< 720px) ve geniş (>= 720px) düzenleri, klavye gezinmesini ve erişilebilirlik etiketlerini koru. Çalıştırdığın `npx tsc --noEmit` / `npx expo lint` / `npm test` sonuçlarını bildir.

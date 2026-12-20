@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aktif — Zincir</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-surface': '#FAF9F6',
+        'light-elevated': '#FFFFFF',
+        'light-on-surface': '#111111',
+        'light-muted': '#61605C',
+        'light-subtle': '#C7C5BF',
+        'light-divider': '#E6E4DF',
+        'light-stone': '#EFECE8',
+        'light-accent': '#B84A0E',
+        'light-peach': '#FFE4D1',
+        'light-on-peach': '#111111',
+        'dark-surface': '#141413',
+        'dark-elevated': '#1F1E1C',
+        'dark-on-surface': '#F5F4F0',
+        'dark-muted': '#9E9C96',
+        'dark-subtle': '#5C5A55',
+        'dark-divider': '#2A2926',
+        'dark-stone': '#242320',
+        'dark-accent': '#E06B2B',
+        'dark-peach': '#3B2418',
+        'dark-on-peach': '#F5F4F0',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '14px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-streak': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '300' }],
+        'display-streak-mobile': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '300' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'section-title': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface dark:bg-dark-surface flex flex-col justify-between transition-colors duration-state-change" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col px-page-margin pt-gutter-xl">
+
+      <!-- Header -->
+      <header class="flex items-center justify-between pt-gutter-sm pb-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Bugün</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-stone dark:bg-dark-stone text-light-muted dark:text-dark-muted px-gutter-sm py-gutter-xs rounded-full tabular-nums">1/3 tamam</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-accent dark:text-dark-accent tabular-nums">18 gün en uzun</span>
+          <button id="theme-toggle" type="button" aria-label="Tema değiştir" class="w-7 h-7 rounded-full flex items-center justify-center text-light-muted dark:text-dark-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <svg class="block dark:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="hidden dark:block" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <line x1="12" y1="2" x2="12" y2="4"></line>
+              <line x1="12" y1="20" x2="12" y2="22"></line>
+              <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+              <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+              <line x1="2" y1="12" x2="4" y2="12"></line>
+              <line x1="20" y1="12" x2="22" y2="12"></line>
+              <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+              <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Spacious Goal Rows directly on canvas -->
+      <main>
+        <ul class="border-t border-b border-light-divider dark:border-dark-divider divide-y divide-light-divider dark:divide-dark-divider">
+
+          <!-- Row 1: Not done today -->
+          <li class="py-gutter-md flex items-center justify-between gap-gutter-md">
+            <a href="#" class="flex flex-col gap-gutter-xs min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface flex items-center gap-gutter-xs">
+                Kitap okuma
+                <span class="text-light-muted dark:text-dark-muted font-normal" aria-hidden="true">›</span>
+              </span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-dark-muted tabular-nums">18 gün seri · 19 Oca&#39;a kadar</span>
+            </a>
+            <button type="button" data-done="false" class="goal-pill shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-stone dark:bg-dark-stone text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change">
+              <svg class="pill-check text-light-on-surface dark:text-dark-on-surface" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span data-design-text-token="label-md" class="pill-label font-label text-label-md">Tamamla</span>
+            </button>
+          </li>
+
+          <!-- Row 2: Done today -->
+          <li class="py-gutter-md flex items-center justify-between gap-gutter-md">
+            <a href="#" class="flex flex-col gap-gutter-xs min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface flex items-center gap-gutter-xs">
+                İngilizce
+                <span class="text-light-muted dark:text-dark-muted font-normal" aria-hidden="true">›</span>
+              </span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-accent dark:text-dark-accent tabular-nums">12 gün seri · Bugün tamam</span>
+            </a>
+            <button type="button" data-done="true" class="goal-pill shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-peach dark:bg-dark-peach text-light-on-peach dark:text-dark-on-peach transition-colors duration-state-change">
+              <svg class="pill-check text-light-accent dark:text-dark-accent" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span data-design-text-token="label-md" class="pill-label font-label text-label-md">Yapıldı</span>
+            </button>
+          </li>
+
+          <!-- Row 3: Not done today -->
+          <li class="py-gutter-md flex items-center justify-between gap-gutter-md">
+            <a href="#" class="flex flex-col gap-gutter-xs min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface flex items-center gap-gutter-xs">
+                Eskiz defteri
+                <span class="text-light-muted dark:text-dark-muted font-normal" aria-hidden="true">›</span>
+              </span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-dark-muted tabular-nums">0/21 gün · 10 Oca&#39;a kadar</span>
+            </a>
+            <button type="button" data-done="false" class="goal-pill shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-stone dark:bg-dark-stone text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change">
+              <svg class="pill-check text-light-on-surface dark:text-dark-on-surface" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span data-design-text-token="label-md" class="pill-label font-label text-label-md">Tamamla</span>
+            </button>
+          </li>
+
+        </ul>
+
+        <div class="pt-gutter-lg">
+          <a href="#" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-muted dark:text-dark-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span>Tüm aktif hedefler (5)</span>
+            <span aria-hidden="true">›</span>
+          </a>
+        </div>
+      </main>
+
+      <!-- Generous empty whitespace -->
+      <div class="flex-1 min-h-[220px]" aria-hidden="true"></div>
+
+    </div>
+
+    <!-- Signature Floating Bottom Dock -->
+    <nav aria-label="Ana gezinme" class="px-page-margin pb-gutter-xl pt-gutter-md flex items-center justify-center gap-gutter-md">
+      <div class="flex items-center bg-light-stone dark:bg-dark-stone p-gutter-xs rounded-full shadow-sm">
+        <a href="#" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-elevated dark:bg-dark-elevated text-light-on-surface dark:text-dark-on-surface shadow-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Aktif</span>
+        </a>
+        <a href="#" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full text-light-muted dark:text-dark-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="9 12 11.5 14.5 15.5 9.5"></polyline>
+          </svg>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Biten</span>
+        </a>
+      </div>
+
+      <button type="button" aria-label="Yeni hedef ekle" class="w-12 h-12 rounded-full bg-light-peach dark:bg-dark-peach text-light-on-peach dark:text-dark-on-peach flex items-center justify-center shadow-sm transition-opacity duration-state-change hover:opacity-90">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+      </button>
+    </nav>
+
+  </div>
+
+  <script>
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    document.querySelectorAll('.goal-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isDone = btn.getAttribute('data-done') === 'true';
+        const next = !isDone;
+        btn.setAttribute('data-done', String(next));
+        const label = btn.querySelector('.pill-label');
+        const check = btn.querySelector('.pill-check');
+        if (next) {
+          btn.classList.remove('bg-light-stone', 'dark:bg-dark-stone', 'text-light-on-surface', 'dark:text-dark-on-surface');
+          btn.classList.add('bg-light-peach', 'dark:bg-dark-peach', 'text-light-on-peach', 'dark:text-dark-on-peach');
+          check.classList.remove('text-light-on-surface', 'dark:text-dark-on-surface');
+          check.classList.add('text-light-accent', 'dark:text-dark-accent');
+          label.textContent = 'Yapıldı';
+        } else {
+          btn.classList.remove('bg-light-peach', 'dark:bg-dark-peach', 'text-light-on-peach', 'dark:text-dark-on-peach');
+          btn.classList.add('bg-light-stone', 'dark:bg-dark-stone', 'text-light-on-surface', 'dark:text-dark-on-surface');
+          check.classList.remove('text-light-accent', 'dark:text-dark-accent');
+          check.classList.add('text-light-on-surface', 'dark:text-dark-on-surface');
+          label.textContent = 'Tamamla';
+        }
+      });
+    });
+  </script>
+
+
+</body></html>

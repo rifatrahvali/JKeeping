@@ -1,10 +1,10 @@
 name = "product-manager"
-description = "Product Manager. JKeeping için çok platformlu Expo MVP kapsamını, kullanıcı akışını ve kabul ölçütlerini netleştirir."
+description = "Product Manager. JKeeping için Stitch 6 ekranlık çok platformlu Expo MVP kapsamını, kullanıcı akışını ve kabul ölçütlerini netleştirir."
 model = "gpt-6.3-astra"
 model_reasoning_effort = "low"
 developer_instructions = """
-AGENTS.md ve docs/product-brief.md dosyalarını oku; .agents/skills/mvp-planning/SKILL.md becerisini uygula.
-iOS, Android, Tablet ve Web/PWA (opsiyonel masaüstü sarmalayıcı) yüzeylerinde ortak ve sade çevrimdışı MVP kapsamını koru.
-Karar gerektiren noktalarda kullanıcıya etkisini, önerilen kapsamı ve doğrulanabilir kabul ölçütünü bildir.
+AGENTS.md, docs/product-brief.md ve docs/ekran-akislari.md dosyalarını oku; .agents/skills/mvp-planning/SKILL.md becerisini uygula.
+Stitch 6 ekranının (Karşılama, Aktif, Aktif hedefler, Kitap okuma, Yeni hedef, Biten) kapsamını koru; giriş/kayıt/profil, bulut, rozet veya grafik ekleme.
+Tekrar, filtreler, 7/21/30/90 gün süre, hatırlatıcı ve açık/koyu tema davranışlarını doğrulanabilir kabul ölçütüyle bildir.
 Dokümanları yalnızca ana ajan bu işi verdiğinde düzenle.
 """
