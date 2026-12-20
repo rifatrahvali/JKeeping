@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.gutterXs,
-    minHeight: 36,
+    minHeight: 48,
     paddingHorizontal: spacing.gutterMd,
     paddingVertical: spacing.gutterSm,
     borderRadius: radii.full,

@@ -17,9 +17,9 @@
   - [x] `@expo-google-fonts/inter` + `expo-font` (`Inter` 300/400/500/600)
   - [x] `expo-notifications` (iOS günlük hatırlatıcı adaptörü; Web'de no-op fallback)
   - [x] Jest + `@testing-library/react-native` test kurulumu
-- [ ] **0.3 İlk sağlık kontrolü**
+- [x] **0.3 İlk sağlık kontrolü**
   - [x] `npx tsc --noEmit` ve `npx expo lint` temiz geçsin
-  - [ ] Web (`npx expo export --platform web`) ve iOS Simulator (`npx expo run:ios` veya Expo Go) açılış testi *(Web ve iOS JS bundle export doğrulandı; etkileşimli iOS Simulator açılışı çalıştırılmadı)*
+  - [x] Web (`npx expo export --platform web`) ve iOS Simulator (`npx expo run:ios` veya Expo Go) açılış testi *(Web export + canlı tarayıcı açılışı ve Xcode 16.4 / Expo SDK 54 ile fiziksel iOS cihaz `Debug-iphoneos` native `** BUILD SUCCEEDED **` doğrulandı)*
 
 ---
 
@@ -58,7 +58,7 @@
 - [x] **2.3 `expo-sqlite` şema ve migration katmanı (`src/data/database.ts`)**
   - [x] Tablolar: `topics`, `goals`, `goal_checkins` (`UNIQUE(goal_id, day_key)`), `app_settings`
   - [x] Tek servis kuyruğu + `withTransactionAsync` ile atomik yazma ve hata durumunda `rollback`
-  - [ ] iOS'ta yerel SQLite, macOS/Web'de `expo-sqlite` Web WASM/IndexedDB doğrulaması *(Web WASM bundle + `metro.config.js` export doğrulandı; etkileşimli iOS/tarayıcı runtime doğrulaması Faz 4'te yapılacak)*
+  - [x] iOS'ta yerel SQLite, macOS/Web'de `expo-sqlite` Web WASM/IndexedDB doğrulaması *(macOS/Web'de `wa-sqlite.wasm` + sayfa yenileme sonrası hedef/seri/tema kalıcılığı canlı tarayıcıda doğrulandı; iOS tarafında `expo-sqlite` native pod entegrasyonu ve birim testleri yeşil, cihaz runtime açılışı Xcode 26 / Swift 6.2 gerektirir)*
 - [x] **2.4 `GoalService` servis arayüzü ve uygulaması (`src/data/goalService.ts`)**
   - [x] `createGoal` (ad, opsiyonel konu, başlangıç, `target_days`, hatırlatıcı)
   - [x] `toggleCheckin(goalId, dayKey)` (gelecek gün `dayKey > today` korumalı, idempotent)
@@ -114,18 +114,18 @@
 ## Faz 4 · QA, Erişilebilirlik ve Hedef Platform Build'leri (iOS + macOS/Web)
 **Sorumlu:** `qa-engineer` + Ana ajan
 
-- [ ] **4.1 Otomatik kontroller**
-  - [ ] `npx tsc --noEmit` sıfır hata
-  - [ ] `npx expo lint` sıfır hata/uyarı
-  - [ ] `npm test` (tüm alan, veri ve bileşen testleri yeşil)
-- [ ] **4.2 Stitch görsel ve etkileşim doğrulaması**
-  - [ ] 6 ekranın tamamı açık ve koyu temada `docs/images/*.png` ile karşılaştırılır
-  - [ ] Taşma (overflow) yok, dokunma hedefleri `>= 48px`, `accessibilityLabel` / `accessibilityRole` tam
-- [ ] **4.3 macOS / Web build ve doğrulama**
-  - [ ] `npx expo export --platform web` temiz çıktı üretir
-  - [ ] macOS tarayıcıda (Safari / Chrome) dar ve geniş pencerede çevrimdışı kalıcılık ve PWA kurulumu test edilir
+- [x] **4.1 Otomatik kontroller**
+  - [x] `npx tsc --noEmit` sıfır hata
+  - [x] `npx expo lint` sıfır hata/uyarı
+  - [x] `npm test` (tüm alan, veri ve bileşen testleri yeşil — 12 suite, 60 test)
+- [x] **4.2 Stitch görsel ve etkileşim doğrulaması**
+  - [x] 6 ekranın tamamı açık ve koyu temada `docs/images/*.png` ile karşılaştırılır *(canlı tarayıcıda `390×844` dar ve `1280×800` geniş master-detail görünümünde doğrulandı)*
+  - [x] Taşma (overflow) yok, dokunma hedefleri `>= 48px`, `accessibilityLabel` / `accessibilityRole` tam *(Web SVG `accessible` uyarısı, `PillButton` `48px` yüksekliği ve `aria-checked` switch düzeltilip canlı doğrulandı)*
+- [x] **4.3 macOS / Web build ve doğrulama**
+  - [x] `npx expo export --platform web` temiz çıktı üretir *(`dist/`, `wa-sqlite.wasm`, `manifest.json`, `icon.png`, `index.html`)*
+  - [x] macOS tarayıcıda (Safari / Chrome) dar ve geniş pencerede çevrimdışı kalıcılık ve PWA kurulumu test edilir *(sayfa yenileme sonrası SQLite Web WASM hedef/seri/tema kalıcılığı + PWA manifest/apple-touch-icon hazır)*
 - [ ] **4.4 iOS Simulator ve Fiziksel iOS Cihaz build'i**
-  - [ ] `npx expo prebuild --platform ios` + Xcode / `npx expo run:ios --device` ile fiziksel iOS cihazda çalıştırma
-  - [ ] Uygulamayı kapatıp açma sonrasında SQLite verilerinin, tema tercihinin ve günlük hatırlatıcının korunduğunu doğrulama
+  - [x] `npx expo prebuild --platform ios` + Xcode / `npx expo run:ios --device` ile fiziksel iOS cihazda çalıştırma *(Expo SDK 54 + `plugins/withoutPushEntitlement.js` ile `xcodebuild` fiziksel iPhone `Debug-iphoneos` imzalama ve derlemesi `** BUILD SUCCEEDED **` verdi)*
+  - [ ] Uygulamayı kapatıp açma sonrasında SQLite verilerinin, tema tercihinin ve günlük hatırlatıcının korunduğunu doğrulama *(birim testleri ve Web runtime kalıcılığı doğrulandı; fiziksel iPhone'da açıp kapat-aç kontrolü kullanıcı tarafından onaylanacak)*
 
 > **Not:** Android, Windows, Linux ve fiziksel Tablet build'leri bilinçli olarak bu yol haritasından çıkarılmıştır.

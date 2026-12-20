@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import Svg, { Circle, Line, Path, Polyline } from 'react-native-svg';
 
 import { LIGHT_COLORS } from '@/theme/tokens';
@@ -22,7 +23,7 @@ export function ChainIcon({
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      accessible={false}
+      accessible={Platform.OS === 'web' ? undefined : false}
     >
       <Path
         d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"
@@ -55,7 +56,7 @@ export function CheckIcon({
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      accessible={false}
+      accessible={Platform.OS === 'web' ? undefined : false}
     >
       <Polyline
         points="20 6 9 17 4 12"
@@ -80,7 +81,7 @@ export function CheckCircleIcon({
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      accessible={false}
+      accessible={Platform.OS === 'web' ? undefined : false}
     >
       <Circle
         cx="12"
@@ -115,7 +116,7 @@ export function PlusIcon({
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      accessible={false}
+      accessible={Platform.OS === 'web' ? undefined : false}
     >
       <Line
         x1="12"
@@ -154,7 +155,7 @@ export function ChevronLeftIcon({
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      accessible={false}
+      accessible={Platform.OS === 'web' ? undefined : false}
     >
       <Polyline
         points="15 18 9 12 15 6"
@@ -179,7 +180,7 @@ export function ChevronRightIcon({
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      accessible={false}
+      accessible={Platform.OS === 'web' ? undefined : false}
     >
       <Polyline
         points="9 18 15 12 9 6"
@@ -204,7 +205,7 @@ export function MoreHorizontalIcon({
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      accessible={false}
+      accessible={Platform.OS === 'web' ? undefined : false}
     >
       <Circle
         cx="5"
@@ -251,7 +252,7 @@ export function RepeatIcon({
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      accessible={false}
+      accessible={Platform.OS === 'web' ? undefined : false}
     >
       <Polyline
         points="1 4 1 10 7 10"
@@ -284,7 +285,7 @@ export function MoonIcon({
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      accessible={false}
+      accessible={Platform.OS === 'web' ? undefined : false}
     >
       <Path
         d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
@@ -309,7 +310,7 @@ export function SunIcon({
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      accessible={false}
+      accessible={Platform.OS === 'web' ? undefined : false}
     >
       <Circle
         cx="12"
@@ -424,7 +425,7 @@ export function EditIcon({
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      accessible={false}
+      accessible={Platform.OS === 'web' ? undefined : false}
     >
       <Path
         d="M12 20h9"
@@ -457,7 +458,7 @@ export function TrashIcon({
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      accessible={false}
+      accessible={Platform.OS === 'web' ? undefined : false}
     >
       <Polyline
         points="3 6 5 6 21 6"

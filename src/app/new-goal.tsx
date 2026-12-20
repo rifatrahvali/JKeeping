@@ -586,26 +586,30 @@ export default function NewGoalScreen() {
                   accessibilityRole="switch"
                   accessibilityLabel="Günlük hatırlatıcı"
                   accessibilityState={{ checked: reminderEnabled }}
-                  hitSlop={{ top: 10, bottom: 10, left: 4, right: 4 }}
+                  aria-checked={reminderEnabled}
                   onPress={() => setReminderEnabled((prev) => !prev)}
-                  style={[
-                    styles.switchTrack,
-                    {
-                      backgroundColor: reminderEnabled
-                        ? colors.accent
-                        : colors.subtle,
-                    },
-                  ]}
+                  style={styles.switchTouchTarget}
                 >
                   <View
                     style={[
-                      styles.switchThumb,
+                      styles.switchTrack,
                       {
-                        backgroundColor: colors.elevated,
-                        alignSelf: reminderEnabled ? 'flex-end' : 'flex-start',
+                        backgroundColor: reminderEnabled
+                          ? colors.accent
+                          : colors.subtle,
                       },
                     ]}
-                  />
+                  >
+                    <View
+                      style={[
+                        styles.switchThumb,
+                        {
+                          backgroundColor: colors.elevated,
+                          alignSelf: reminderEnabled ? 'flex-end' : 'flex-start',
+                        },
+                      ]}
+                    />
+                  </View>
                 </Pressable>
               </View>
             </View>
@@ -823,7 +827,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   newTopicChip: {
-    minHeight: 36,
+    minHeight: MIN_TOUCH_TARGET,
     paddingHorizontal: spacing.gutterMd,
     paddingVertical: spacing.gutterSm,
     borderRadius: radii.full,
@@ -869,6 +873,12 @@ const styles = StyleSheet.create({
   },
   timeText: {
     fontVariant: ['tabular-nums'],
+  },
+  switchTouchTarget: {
+    minWidth: MIN_TOUCH_TARGET,
+    minHeight: MIN_TOUCH_TARGET,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   switchTrack: {
     width: 48,

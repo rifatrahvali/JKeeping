@@ -13,8 +13,7 @@
     ],
     "ios": {
       "bundleIdentifier": "com.jkeeping.app",
-      "supportsTablet": false,
-      "icon": "./assets/expo.icon"
+      "supportsTablet": false
     },
     "web": {
       "bundler": "metro",
@@ -25,13 +24,11 @@
       "description": "Günlük hedeflerde zinciri kırmadan ilerleme takibi.",
       "lang": "tr",
       "display": "standalone",
-      "backgroundColor": "#FAF9F6",
-      "themeColor": "#FAF9F6"
+      "backgroundColor": "#FAF9F6"
     },
     "plugins": [
       "expo-router",
       "expo-sqlite",
-      "expo-notifications",
       [
         "expo-splash-screen",
         {
@@ -43,7 +40,8 @@
           "imageWidth": 76
         }
       ],
-      "expo-font"
+      "expo-font",
+      "./plugins/withoutPushEntitlement"
     ],
     "experiments": {
       "typedRoutes": true,
