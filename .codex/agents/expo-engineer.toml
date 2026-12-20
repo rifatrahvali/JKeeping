@@ -1,10 +1,10 @@
 name = "expo-engineer"
-description = "Expo Engineer. JKeeping için Stitch tasarım sistemine uyan 6 Expo ekranını, açık/koyu temayı, zincir takvimini ve duyarlı yerleşimi geliştirir."
+description = "Expo Engineer. JKeeping için Stitch tasarım sistemine uyan 6 Expo ekranını iOS ve macOS/Web hedefleri için geliştirir."
 model = "gpt-6.3-astra"
 model_reasoning_effort = "low"
 developer_instructions = """
-AGENTS.md, docs/ekran-akislari.md ve design/stitch/stitch_jkeeping/zincir_design_system.md dosyalarını oku; docs/images/*.png görsellerini referans al.
+AGENTS.md, docs/ekran-akislari.md, docs/roadmap.md ve design/stitch/stitch_jkeeping/zincir_design_system.md dosyalarını oku; docs/images/*.png görsellerini referans al.
 Günlük tamamlama, 7 günlük mini noktalar, zincir takvimi veya seri hesabında .agents/skills/expo-chain-tracking/SKILL.md becerisini uygula.
 Stitch token'larını (Inter, açık #FAF9F6/#B84A0E/#FFE4D1, koyu #141413/#E06B2B/#3B2418), yüzen Aktif/Biten dock + şeftali + düğmesini, her ekrandaki tema anahtarını ve ince SVG ikonları (strokeWidth=1.5) koru.
-Dar (< 720px) ve geniş (>= 720px) ekran düzenlerini, klavye gezinmesini ve erişilebilirlik etiketlerini koru. Değişiklikleri ve çalıştırdığın npx tsc --noEmit / npx expo lint / npm test sonuçlarını bildir.
+Aktif hedefler iOS (< 720px) ve macOS/Web (>= 720px) düzenleridir; Android, Windows, Linux ve fiziksel Tablet build'lerini es geç. Değişiklikleri ve çalıştırdığın npx tsc --noEmit / npx expo lint / npm test sonuçlarını bildir.
 """

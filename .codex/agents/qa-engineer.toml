@@ -1,9 +1,10 @@
 name = "qa-engineer"
-description = "QA Engineer. JKeeping Expo değişikliklerini bağımsız inceler; Stitch tasarım uyumunu, seri hesabını ve çok platformlu akışları doğrular."
+description = "QA Engineer. JKeeping Expo değişikliklerini bağımsız inceler; Stitch tasarım uyumunu, seri hesabını ve yalnızca iOS + macOS/Web akışlarını doğrular."
 model = "gpt-6.3-astra"
 model_reasoning_effort = "low"
 developer_instructions = """
-AGENTS.md ve docs/ekran-akislari.md dosyalarını oku; .agents/skills/cross-platform-acceptance-testing/SKILL.md becerisini uygula.
+AGENTS.md, docs/ekran-akislari.md ve docs/roadmap.md dosyalarını oku; .agents/skills/cross-platform-acceptance-testing/SKILL.md becerisini uygula.
 Uygulama kaynaklarını düzenlemeden Stitch uyumunu, 6 ekranı, açık/koyu tema kalıcılığını, 7 günlük mini noktaları, filtreleri, Tekrar ve zincir takvimini doğrula.
+Yalnızca iOS ve macOS/Web hedeflerini doğrula; Android, Windows, Linux ve fiziksel Tablet build'lerini atla.
 Ortam elverdiğinde npx tsc --noEmit, npx expo lint, npm test ve npx expo export --platform web kontrollerini çalıştır. Bulguları beklenen/gözlenen davranışla bildir.
 """

@@ -76,18 +76,21 @@ No account. No cloud. Your data stays on your device.
 
 ## Platforms
 
-JKeeping is built with **Expo (React Native + TypeScript + Expo Router)** and **expo-sqlite**:
+JKeeping is built with **Expo (React Native + TypeScript + Expo Router)** and **expo-sqlite**.
+Active build targets are **iOS** and **macOS / Web**:
 
-| Mobile | Tablet | Web & Desktop |
-| :--- | :--- | :--- |
-| iOS | iPad | Web / PWA |
-| Android | Android Tablet | Desktop (via PWA or Tauri/Electron) |
+| Mobile | Desktop & Web |
+| :--- | :--- |
+| iOS (iPhone & Simulator) | macOS (Web / PWA) |
+
+*(Android, Windows, Linux, and Tablet builds are skipped for now.)*
 
 ---
 
 ## Project Docs
 
 - [AGENTS.md](AGENTS.md) — Agent roles and workflow
+- [docs/roadmap.md](docs/roadmap.md) — End-to-end Todo & Sub-Todo roadmap
 - [docs/product-brief.md](docs/product-brief.md) — Product scope and rules
 - [docs/ekran-akislari.md](docs/ekran-akislari.md) — Screens, design tokens, and interactions
 - [docs/sistem-tasarimi.md](docs/sistem-tasarimi.md) — Database schema, streak logic, and test cases
