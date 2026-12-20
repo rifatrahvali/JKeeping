@@ -79,35 +79,35 @@
 ## Faz 3 · 6 Ekranın Birebir Uygulanması (Stitch → Expo Router)
 **Sorumlu:** `expo-engineer`
 
-- [ ] **3.1 `Karşılama` ekranı (`app/index.tsx` veya açılış geçişi)**
-  - [ ] Şeftali daire içinde zincir ikonu, `JKeeping`, 5 noktalı zincir motifi, sağ üst tema anahtarı; kısa geçişle `Aktif`'e yönlendirme
-- [ ] **3.2 `Aktif` / `Bugün` ekranı (`app/(tabs)/index.tsx` veya ana rota)**
-  - [ ] Üst başlık (`Bugün`, `X/Y tamam` hapı, `N gün en uzun`, tema anahtarı)
-  - [ ] Hedef satırları (`Kitap okuma ›`, `18 gün seri · 19 Oca'a kadar`, `✓ Tamamla` / `✓ Yapıldı`)
-  - [ ] `Tüm aktif hedefler (N) ›` bağlantısı ve boş durum görünümü
-  - [ ] Yüzen `[Aktif | Biten]` dock + yuvarlak şeftali `+`
-- [ ] **3.3 `Aktif hedefler` ekranı (`app/active-goals.tsx`)**
-  - [ ] Üst başlık (`<`, `Aktif hedefler`, `Tüm liste · 7 günlük seri ve bitişler`, tema anahtarı, şeftali `+`)
-  - [ ] Çalışan filtre çipleri: `Tümü (N)`, `Kalan (N)`, `Bugün tamam (N)`
-  - [ ] Her satırda 7 günlük mini zincir noktaları + `18/30 gün · 19 Oca` + sağda `18 gün ›`
-- [ ] **3.4 Hedef Detay ve Zincir Takvimi (`app/goal/[id].tsx`)**
-  - [ ] Üst çubuk (`<`, hedef başlığı, tema anahtarı, `•••` menüsü: Ad değiştir / Bitir / Sil)
-  - [ ] `Mevcut seri`, büyük `44px Light` sayı, `En uzun seri · N gün`, **`Bugünü tamamla` / `Tamamlandı`** hapı
-  - [ ] Aylık bağlantılı **Zincir takvimi** (`< Aralık >`, `P S Ç P C C P`, yatay çizgiyle bağlı tamamlanan halkalar, kaçırılan nokta, bugün halkası, gelecek günler)
-  - [ ] Geçmiş güne dokunarak işaretleme/kaldırma ve serinin anında güncellenmesi
-- [ ] **3.5 `Yeni hedef` modal/sheet ekranı (`app/new-goal.tsx`)**
-  - [ ] Üst çubuk (`<`, tema anahtarı, yuvarlak şeftali `✓` kaydet)
-  - [ ] Hedef adı girişi (`Örn. Günlük eskiz`), boş ad doğrulaması, `Hızlı fikirler` çipleri
-  - [ ] `Başlangıç ve bitiş` tarih kartları + `7 gün / 21 gün / 30 gün / 90 gün` süre çipleri
-  - [ ] `Konu (isteğe bağlı)` (`✓ Konusuz`, mevcut konular, `Yeni konu` ekleme)
-  - [ ] `Günlük hatırlatıcı` (`21:00` saat seçici + toggle switch)
-- [ ] **3.6 `Biten` ekranı (`app/completed.tsx`)**
-  - [ ] Üst başlık (`Biten`, `N hedef` hapı, `Toplam X gün`, tema anahtarı)
-  - [ ] Tamamlanan hedef satırları (`21/21 gün · tarih aralığı`) + **`↻ Tekrar`** hapı
-  - [ ] Boş durum (`Biten hedef yok`) ve yüzen dock (`Biten` aktif)
-- [ ] **3.7 Geniş ekran (`>= 720px`, macOS / Web) Master-Detail düzeni**
-  - [ ] Solda dock + liste, sağda seçili hedefin detayı ve zincir takvimi
-  - [ ] Klavye desteği (`Tab`, `Enter`, `Space`, `Escape`)
+- [x] **3.1 `Karşılama` ekranı (`app/index.tsx` veya açılış geçişi)**
+  - [x] Şeftali daire içinde zincir ikonu, `JKeeping`, 5 noktalı zincir motifi, sağ üst tema anahtarı; kısa geçişle `Aktif`'e yönlendirme
+- [x] **3.2 `Aktif` / `Bugün` ekranı (`app/(tabs)/index.tsx` veya ana rota)**
+  - [x] Üst başlık (`Bugün`, `X/Y tamam` hapı, `N gün en uzun`, tema anahtarı)
+  - [x] Hedef satırları (`Kitap okuma ›`, `18 gün seri · 19 Oca'a kadar`, `✓ Tamamla` / `✓ Yapıldı`)
+  - [x] `Tüm aktif hedefler (N) ›` bağlantısı ve boş durum görünümü
+  - [x] Yüzen `[Aktif | Biten]` dock + yuvarlak şeftali `+`
+- [x] **3.3 `Aktif hedefler` ekranı (`app/active-goals.tsx`)**
+  - [x] Üst başlık (`<`, `Aktif hedefler`, `Tüm liste · 7 günlük seri ve bitişler`, tema anahtarı, şeftali `+`)
+  - [x] Çalışan filtre çipleri: `Tümü (N)`, `Kalan (N)`, `Bugün tamam (N)`
+  - [x] Her satırda 7 günlük mini zincir noktaları + `18/30 gün · 19 Oca` + sağda `18 gün ›`
+- [x] **3.4 Hedef Detay ve Zincir Takvimi (`app/goal/[id].tsx`)**
+  - [x] Üst çubuk (`<`, hedef başlığı, tema anahtarı, `•••` menüsü: Ad değiştir / Bitir / Sil)
+  - [x] `Mevcut seri`, büyük `44px Light` sayı, `En uzun seri · N gün`, **`Bugünü tamamla` / `Tamamlandı`** hapı
+  - [x] Aylık bağlantılı **Zincir takvimi** (`< Aralık >`, `P S Ç P C C P`, yatay çizgiyle bağlı tamamlanan halkalar, kaçırılan nokta, bugün halkası, gelecek günler)
+  - [x] Geçmiş güne dokunarak işaretleme/kaldırma ve serinin anında güncellenmesi
+- [x] **3.5 `Yeni hedef` modal/sheet ekranı (`app/new-goal.tsx`)**
+  - [x] Üst çubuk (`<`, tema anahtarı, yuvarlak şeftali `✓` kaydet)
+  - [x] Hedef adı girişi (`Örn. Günlük eskiz`), boş ad doğrulaması, `Hızlı fikirler` çipleri
+  - [x] `Başlangıç ve bitiş` tarih kartları + `7 gün / 21 gün / 30 gün / 90 gün` süre çipleri
+  - [x] `Konu (isteğe bağlı)` (`✓ Konusuz`, mevcut konular, `Yeni konu` ekleme)
+  - [x] `Günlük hatırlatıcı` (`21:00` saat seçici + toggle switch)
+- [x] **3.6 `Biten` ekranı (`app/completed.tsx`)**
+  - [x] Üst başlık (`Biten`, `N hedef` hapı, `Toplam X gün`, tema anahtarı)
+  - [x] Tamamlanan hedef satırları (`21/21 gün · tarih aralığı`) + **`↻ Tekrar`** hapı
+  - [x] Boş durum (`Biten hedef yok`) ve yüzen dock (`Biten` aktif)
+- [x] **3.7 Geniş ekran (`>= 720px`, macOS / Web) Master-Detail düzeni**
+  - [x] Solda dock + liste, sağda seçili hedefin detayı ve zincir takvimi
+  - [x] Klavye desteği (`Tab`, `Enter`, `Space`, `Escape`)
 
 ---
 
