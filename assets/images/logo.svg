@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <!-- Warm paper background -->
+  <rect width="1024" height="1024" fill="#FAF9F6" />
+
+  <!-- Soft peach circle -->
+  <circle cx="512" cy="512" r="388" fill="#FFE4D1" />
+
+  <!-- Interlocking chain links rotated -45deg -->
+  <g transform="rotate(-45 512 512)">
+    <!-- Left link -->
+    <rect
+      x="266"
+      y="429"
+      width="300"
+      height="166"
+      rx="83"
+      stroke="#B84A0E"
+      stroke-width="52"
+      fill="none"
+    />
+
+    <!-- Gap mask under right link (top crossing: right link goes over left link) -->
+    <path
+      d="M 458 512 A 83 83 0 0 1 541 429 L 620 429"
+      stroke="#FFE4D1"
+      stroke-width="82"
+      stroke-linecap="butt"
+      fill="none"
+    />
+
+    <!-- Right link -->
+    <rect
+      x="458"
+      y="429"
+      width="300"
+      height="166"
+      rx="83"
+      stroke="#B84A0E"
+      stroke-width="52"
+      fill="none"
+    />
+
+    <!-- Gap mask under left link (bottom crossing: left link goes over right link) -->
+    <path
+      d="M 558 547 A 83 83 0 0 1 483 595 L 445 595"
+      stroke="#FFE4D1"
+      stroke-width="82"
+      stroke-linecap="butt"
+      fill="none"
+    />
+
+    <!-- Left link over-segment (extends past gap mask for seamless join) -->
+    <path
+      d="M 565 522 A 83 83 0 0 1 483 595 L 370 595"
+      stroke="#B84A0E"
+      stroke-width="52"
+      stroke-linecap="butt"
+      fill="none"
+    />
+  </g>
+</svg>
